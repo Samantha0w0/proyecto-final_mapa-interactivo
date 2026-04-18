@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>UTLD - Pokemon Map Mexico</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,400,700|Lora:400,700" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        html {
+    scroll-behavior: smooth;
+}
+        /* ESTILOS PROFESIONALES */
+        body {
+            /* Ruta profesional: Entra a assets, luego a img */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/img/utld_fondo.jpg');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Raleway', sans-serif;
+            margin: 0;
+        }
+
+        .site-heading {
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .site-heading-upper {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #5be656;
+        }
+
+        .site-heading-lower {
+            display: block;
+            font-size: 4rem;
+            font-weight: 100;
+            letter-spacing: 2px;
+        }
+
+        .intro-custom-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3.5rem;
+            border-radius: 20px;
+            max-width: 750px;
+            margin: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border-top: 8px solid #1db309;
+            text-align: center;
+        }
+
+        #mainNav {
+            background-color: rgba(7, 153, 14, 0.9);
+            padding: 1rem 0;
+        }
+
+        .footer {
+            background-color: rgba(6, 121, 6, 0.9);
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: auto;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #0dad15;
+            border-color: #16ac16;
+            padding: 1.2rem 2.5rem;
+            font-weight: 700;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="site-heading d-none d-lg-block">
+            <span class="site-heading-upper mb-3">Universidad Tecnológica de la Laguna</span>
+            <span class="site-heading-lower">Mapa interactivo pokemon</span>
+        </h1>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark" id="mainNav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navRes">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navRes">
+                <ul class="navbar-nav mx-auto text-uppercase">
+                    <li class="nav-item px-lg-4"><a class="nav-link" href="#seccion-pokedex">Pokedex</a></li>
+                    <li class="nav-item px-lg-4"><a class="nav-link" href="#seccion-mapa">Mapa Interactivo</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="page-section flex-grow-1 d-flex">
+        <div class="container d-flex align-items-center justify-content-center">
+            <div class="intro-custom-box">
+                <h2 class="section-heading mb-4">
+                    <span class="section-heading-upper">Bienvenido </span>
+                    <span class="section-heading-lower"> Entenador Pokemon</span>
+                </h2>
+                <p class="mb-5">
+                    Este mapa interactivo se hizo con el unico objetivo de practicar mis habilidades
+                    jugando con las variables y con lo que podia lograr hacer, sientete libre de probarlo :3
+                </p>
+                <div class="intro-button mx-auto">
+                    <a class="btn btn-primary btn-xl" href="#mapa">Configurar Mapa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="seccion-pokedex" class="py-5">
+    <div class="container">
+        <div class="intro-custom-box" style="max-width: 900px;"> <h2 class="section-heading mb-4 text-center">
+                <span class="section-heading-upper">Configuración </span>
+                <span class="section-heading-lower">Selecciona tu compañero de aventura</span>
+            </h2>
+            
+            <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                <div class="poke-item" onclick="seleccionarIcono('pikachu', this)" style="cursor:pointer; border: 3px solid #e6a756; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/pikachu.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('charmander', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/charmander.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('bulbasaur', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/bulbasaur.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('squirtle', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/squirtle.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('eevee', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/eevee.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('gengar', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/gengar.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('lucario', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/lucario.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('mewtwo', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/mewtwo.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('snorlax', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/snorlax.png" width="65">
+                </div>
+                <div class="poke-item" onclick="seleccionarIcono('togepi', this)" style="cursor:pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: white;">
+                    <img src="https://img.pokemondb.net/sprites/home/normal/togepi.png" width="65">
+                </div>
+            </div>
+            
+            <p class="mt-4">Marcador activo: <strong id="icono-nombre" style="color: #e6a756; text-transform: uppercase;">Pikachu</strong></p>
+            <a class="btn btn-primary btn-sm" href="#mapa_utld_final">Ir al Mapa</a>
+        </div>
+    </div>
+</section>
+<div class="container text-center mb-3">
+    <button class="btn btn-secondary" onclick="togglePanelConfig()">Configurar Mapa</button>
+    <div id="panel-config" style="display: none; background: #f8f9fa; padding: 20px; border-radius: 15px; margin-top: 15px; border: 1px solid #ddd;">
+        <h5>Ir a Coordenadas Específicas</h5>
+        <div class="row g-2 justify-content-center">
+            <div class="col-auto">
+                <input type="number" id="input-lat" class="form-control" placeholder="Latitud (ej: 25.5)">
+            </div>
+            <div class="col-auto">
+                <input type="number" id="input-lon" class="form-control" placeholder="Longitud (ej: -103.3)">
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary" onclick="moverAMapa()">Viajar</button>
+            </div>
+        </div>
+        <small class="text-muted d-block mt-2">Ejemplo UTLD: 25.5325, -103.3848</small>
+    </div>
+</div>
+<section id="seccion-mapa" style="padding: 5rem 0;">
+    <div class="container">
+        <div class="intro-custom-box">
+            <h2 class="section-heading mb-4 text-center">
+                <span class="section-heading-upper">Explorador</span>
+                <span class="section-heading-lower">Mapa del Campus</span>
+            </h2>
+            
+            <div id="mapa_utld_final" style="height: 500px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);"></div>
+            
+            <p class="mt-4 text-center text-muted">
+                Haz clic en cualquier punto para asignar un nombre.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer">
+        <div class="container"><p class="m-0 small">Ingrid Samantha Castañeda; UTLD 2026</p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    // 1. CONFIGURACIÓN Y MEMORIA
+    var iconoSeleccionado = 'pikachu';
+    var marcadoresGuardados = JSON.parse(localStorage.getItem('misMarcadores')) || [];
+
+    // Inicializar Mapa en UTLD
+    var myMap = L.map('mapa_utld_final').setView([25.501201, -103.551445], 17);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(myMap);
+
+    // 2. FUNCIÓN PARA DIBUJAR UN MARCADOR
+    function colocarMarcadorEnMapa(lat, lng, nombreLugar, nombrePokemon) {
+        var iconoPoke = L.icon({
+            iconUrl: 'https://img.pokemondb.net/sprites/home/normal/' + nombrePokemon + '.png',
+            iconSize: [60, 60],
+            iconAnchor: [30, 60],
+            popupAnchor: [0, -40]
+        });
+
+        L.marker([lat, lng], { icon: iconoPoke })
+            .addTo(myMap)
+            .bindPopup("<b>" + nombreLugar + "</b><br>Compañero de viaje: " + nombrePokemon)
+            .openPopup();
+    }
+
+    // 3. CARGAR MARCADORES PREVIOS AL INICIAR
+    marcadoresGuardados.forEach(function(m) {
+        colocarMarcadorEnMapa(m.lat, m.lng, m.titulo, m.poke);
+    });
+
+    // 4. SELECCIÓN DE ICONO (Pokedex)
+    function seleccionarIcono(nombre, elemento) {
+        iconoSeleccionado = nombre;
+        var display = document.getElementById('icono-nombre');
+        if (display) display.innerText = nombre.toUpperCase();
+        document.querySelectorAll('.poke-item').forEach(i => i.style.borderColor = "transparent");
+        elemento.style.borderColor = "#e6a756";
+    }
+
+    // 5. EVENTO CLIC: GUARDAR Y MOSTRAR
+    myMap.on('click', function(e) {
+        var lugar = prompt("¿Nombre de esta area por explorar");
+        if (lugar) {
+            // Dibujar en el mapa inmediatamente
+            colocarMarcadorEnMapa(e.latlng.lat, e.latlng.lng, lugar, iconoSeleccionado);
+
+            // GUARDAR EN LA "LIBRETA" (localStorage)
+            var nuevoDato = {
+                lat: e.latlng.lat,
+                lng: e.latlng.lng,
+                titulo: lugar,
+                poke: iconoSeleccionado
+            };
+            marcadoresGuardados.push(nuevoDato);
+            localStorage.setItem('misMarcadores', JSON.stringify(marcadoresGuardados));
+        }
+    });
+
+    setTimeout(function(){ myMap.invalidateSize()}, 500);
+    // 1. Función para mostrar/ocultar el panel
+function togglePanelConfig() {
+    var panel = document.getElementById('panel-config');
+    if (panel.style.display === "none") {
+        panel.style.display = "block";
+    } else {
+        panel.style.display = "none";
+    }
+}
+
+// 2. Función para mover el mapa a las coordenadas escritas
+function moverAMapa() {
+    var lat = parseFloat(document.getElementById('input-lat').value);
+    var lon = parseFloat(document.getElementById('input-lon').value);
+
+    // Verificamos que sean números válidos
+    if (!isNaN(lat) && !isNaN(lon)) {
+        // .flyTo(coordenadas, zoom) -> Hace un efecto de vuelo suave
+        myMap.flyTo([lat, lon], 18); 
+        
+        // Opcional: poner un marcador temporal para saber dónde caímos
+        L.popup()
+            .setLatLng([lat, lon])
+            .setContent("¡Llegamos a tu destino!")
+            .openOn(myMap);
+            
+        togglePanelConfig(); // Cerramos el panel al terminar
+    } else {
+        alert("Por favor, ingresa coordenadas válidas.");
+    }
+}
+</script>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>
